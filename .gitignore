@@ -1,0 +1,13 @@
+# 必须忽略的缓存和临时文件
+__pycache__/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+
+# 必须忽略的大文件/模型/数据 (绝对不能传!)
+Qwen-3-4B-Instruct-2*
+data/
+checkpoints/
+results/
+swanlog/
+unsloth_compiled_cache/
