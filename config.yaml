@@ -1,0 +1,56 @@
+# 布局模型评测配置文件
+
+# 模型配置
+model:
+  # 模型路径，相对于当前目录或绝对路径
+  path: "model/layout_general_20250703.onnx"
+  # 输入图像尺寸 (宽, 高)
+  input_size: [800, 800]
+  # 置信度阈值
+  conf_threshold: 0.5
+  # NMS IoU阈值
+  nms_threshold: 0.5
+  # 类别名称（根据你的11个类别修改）
+  class_names:
+    0: "text"
+    1: "title"
+    2: "list"
+    3: "table"
+    4: "figure"
+    5: "header"
+    6: "footer"
+    7: "sidebar"
+    8: "caption"
+    9: "equation"
+    10: "other"
+
+# 数据集配置
+dataset:
+  # 测试集图片路径
+  image_dir: "/data/duanbokukn/finparser_sever/call_stats_tmp/tmp/dataset/general_coco_20260330/val2017"
+  # 测试集标注路径
+  annotation_path: "/data/duanbokukn/finparser_sever/call_stats_tmp/tmp/dataset/general_coco_20260330/annotations/instances_val2017.json"
+  # 测试样本数量（None表示全部）
+  max_samples: 100
+
+# 评测配置
+eval:
+  # 输出目录
+  output_dir: "results"
+  # 是否保存可视化结果
+  save_visualization: true
+  # 是否保存错误案例
+  save_error_cases: true
+  # IoU阈值列表用于计算mAP
+  iou_thresholds: [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
+  # 每类最大可视化数量
+  max_vis_per_class: 5
+
+# 性能测试配置
+benchmark:
+  # 是否进行性能测试
+  enabled: true
+  # 预热次数
+  warmup_rounds: 10
+  # 测试轮数
+  test_rounds: 100
